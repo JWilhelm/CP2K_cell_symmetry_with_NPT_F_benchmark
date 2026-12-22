@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <439> and <61> are found at distance [au]      ***
+ *** 0.14201295E+01 that is less than [au]  0.32732520E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \                                                                      *
+ * [ABORT]                                                                     *
+ *  \___/           Geometry check failed due to close atomic contacts         *
+ *    |                                                                        *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                               fist_neighbor_lists.F:616 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            7 build_nonbonded_neighbor_lists
+            6 build_fist_neighbor_lists
+            5 list_control
+            4 fist_calc_energy_force
+            3 velocity_verlet
+            2 qs_mol_dyn_low
+            1 CP2K

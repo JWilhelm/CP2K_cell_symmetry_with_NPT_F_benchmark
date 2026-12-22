@@ -1,0 +1,60 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <254> and <207> are found at distance [au]     ***
+ *** 0.31463486E+01 that is less than [au]  0.32732520E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <54> and <7> are found at distance [au]        ***
+ *** 0.31520713E+01 that is less than [au]  0.32732520E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+
+

@@ -1,0 +1,60 @@
+ MD_PAR| Temperature [K]                                               40.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Pressure [bar]                                                 1.000000
+ MD_PAR| Barostat time constant [fs]                                  500.000000
+ MD_PAR| Print MD information every                                10000 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1                                    run-pos-1.xyz
+ MD_PAR| Cell                50                                       run-1.cell
+ MD_PAR| Velocities           1                                    run-vel-1.xyz
+ MD_PAR| Energies            50                                       run-1.ener
+ MD_PAR| Dump                20                                    run-1.restart
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      1.02931834570E+10   1.33303385053E+10   1.71807432399E+10
+ ROT|      x              0.853553390698     -0.146446608795      0.500000000000
+ ROT|      y              0.492799279887     -0.084550989009     -0.866025403784
+ ROT|      z              0.169101978019      0.985598559775      0.000000000000
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                        441
+ DOF| Number of intramolecular constraints                                     0
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                    1320
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ THERMOSTAT| Thermostat information for PARTICLES
+ THERMOSTAT| Type of thermostat            Canonical Sampling/Velocity Rescaling
+ THERMOSTAT| CSVR time constant [fs]                                  100.000000
+ THERMOSTAT| Initial kinetic energy                           0.000000000000E+00
+ THERMOSTAT| End of thermostat information for PARTICLES
+
+ THERMOSTAT| Thermostat information for BAROSTAT
+ THERMOSTAT| Type of thermostat            Canonical Sampling/Velocity Rescaling
+ THERMOSTAT| CSVR time constant [fs]                         999999999999.999878
+ THERMOSTAT| Initial kinetic energy                           0.000000000000E+00
+ THERMOSTAT| End of thermostat information for BAROSTAT
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \   The motion of the cell breaks the requested cell SYMMETRY, and the *
+ * [ABORT]  energy would not be conserved (NPT_F moves the cell along the axes *
+ *  \___/      given by VIRIAL, NPE_F along all axes, MSST along x). Remove    *
+ *    |      SYMMETRY from the section CELL, use NPT_F with a VIRIAL along one *
+ *  O/|        axis that keeps the symmetry, or use NPT_I if only the volume   *
+ * /| |                               should change.                           *
+ * / \                                  motion/thermostat/barostat_types.F:139 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            2 qs_mol_dyn_low
+            1 CP2K

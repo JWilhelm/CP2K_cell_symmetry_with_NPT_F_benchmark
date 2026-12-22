@@ -1,0 +1,60 @@
+ MD_PAR| Molecular dynamics protocol (MD input parameters)
+ MD_PAR| Ensemble type                                                      MSST
+ MD_PAR| Number of time steps                                               4000
+ MD_PAR| Time step [fs]                                                 2.000000
+ MD_PAR| Temperature [K]                                               40.000000
+ MD_PAR| Temperature tolerance [K]                                      0.000000
+ MD_PAR| Print MD information every                                10000 step(s)
+ MD_PAR| File type   Print frequency [steps]                          File names
+ MD_PAR| Coordinates          1                                    run-pos-1.xyz
+ MD_PAR| Cell                50                                       run-1.cell
+ MD_PAR| Velocities           1                                    run-vel-1.xyz
+ MD_PAR| Energies            50                                       run-1.ener
+ MD_PAR| Dump                20                                    run-1.restart
+ SHOCK| Uniaxial shock parameters: 
+ SHOCK| Shock velocity [m/s]                                         2000.000000
+ SHOCK| Damping coefficient [1/fs]                                      0.000000
+ SHOCK| Pressure [bar]                                                  1.000000
+ SHOCK| Barostat mass [a.u.]                                      6876495.900000
+
+ ROT| Rotational analysis information
+ ROT| Principal axes and moments of inertia [a.u.]
+ ROT|                           1                   2                   3
+ ROT| Eigenvalues      4.73746958547E+09   4.99444070445E+09   4.99444070445E+09
+ ROT|      x              0.597159664134     -0.392707812101     -0.699414690900
+ ROT|      y              0.576670384422      0.816267349158      0.034042362291
+ ROT|      z              0.557540674088     -0.423660464303      0.713904901036
+ ROT| Number of rotovibrational vectors                                        6
+
+ DOF| Calculation of degrees of freedom
+ DOF| Number of atoms                                                        256
+ DOF| Number of intramolecular constraints                                     0
+ DOF| Number of intermolecular constraints                                     0
+ DOF| Invariants (translations + rotations)                                    3
+ DOF| Degrees of freedom                                                     765
+
+ DOF| Restraints information
+ DOF| Number of intramolecular restraints                                      0
+ DOF| Number of intermolecular restraints                                      0
+
+ *** WARNING in motion/thermostat/thermostat_methods.F:303 :: Thermostat ***
+ *** for Particles has been defined but the ensemble provided does not   ***
+ *** support thermostat for Particles! Ignoring thermostat input.        ***
+
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \   The motion of the cell breaks the requested cell SYMMETRY, and the *
+ * [ABORT]  energy would not be conserved (NPT_F moves the cell along the axes *
+ *  \___/      given by VIRIAL, NPE_F along all axes, MSST along x). Remove    *
+ *    |      SYMMETRY from the section CELL, use NPT_F with a VIRIAL along one *
+ *  O/|        axis that keeps the symmetry, or use NPT_I if only the volume   *
+ * /| |                               should change.                           *
+ * / \                                  motion/thermostat/barostat_types.F:139 *
+ *******************************************************************************
+
+
+ ===== Routine Calling Stack ===== 
+
+            2 qs_mol_dyn_low
+            1 CP2K

@@ -1,0 +1,37 @@
+ *** WARNING in cell_methods.F:615 :: When initializing cell vectors with  ***
+ *** requested symmetry, one or more elements of the cell matrix has       ***
+ *** varied significantly. The input parameters are either deviating from  ***
+ *** the symmetry, or not conforming to the program convention that cell   ***
+ *** matrix is a lower triangle. The symmetrized cell vectors will be used ***
+ *** anyway with the input atomic coordinates.                             ***
+
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+--
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 1 splines for NONBONDED14 interactions 
+              Due to 1 different atomic kinds
+  ...1
+--
+ *** WARNING in motion/thermostat/thermostat_methods.F:303 :: Thermostat ***
+ *** for Particles has been defined but the ensemble provided does not   ***
+ *** support thermostat for Particles! Ignoring thermostat input.        ***
+
+
+ *******************************************************************************
+ *   ___                                                                       *
+ *  /   \   The motion of the cell breaks the requested cell SYMMETRY, and the *
+ * [ABORT]  energy would not be conserved (NPT_F moves the cell along the axes *
+ *  \___/      given by VIRIAL, NPE_F along all axes, MSST along x). Remove    *
+ *    |      SYMMETRY from the section CELL, use NPT_F with a VIRIAL along one *
+ *  O/|        axis that keeps the symmetry, or use NPT_I if only the volume   *
+ * /| |                               should change.                           *
+ * / \                                  motion/thermostat/barostat_types.F:139 *
+ *******************************************************************************
+
+

@@ -1,0 +1,87 @@
+diff --git a/src/motion/integrator_utils.F b/src/motion/integrator_utils.F
+index 98f97daf20..e5e96834de 100644
+--- a/src/motion/integrator_utils.F
++++ b/src/motion/integrator_utils.F
+@@ -23,6 +23,7 @@ MODULE integrator_utils
+                                               do_clv_yz,&
+                                               do_clv_z
+    USE cell_types,                      ONLY: cell_type
++   USE extended_system_init, ONLY: remove_symmetry_breaking_cell_velocities
+    USE constraint,                      ONLY: rattle_roll_control
+    USE constraint_util,                 ONLY: pv_constraint
+    USE distribution_1d_types,           ONLY: distribution_1d_type
+@@ -1097,6 +1098,7 @@ CONTAINS
+             npt(3, 1)%f = 0.0_dp
+          END SELECT
+       END IF
++      IF (SIZE(npt) == 9) CALL remove_symmetry_breaking_cell_velocities(box%symmetry_id, npt)
+ 
+    END SUBROUTINE update_veps
+ 
+diff --git a/src/motion/thermostat/extended_system_init.F b/src/motion/thermostat/extended_system_init.F
+index 4772197ead..ba56d113f2 100644
+--- a/src/motion/thermostat/extended_system_init.F
++++ b/src/motion/thermostat/extended_system_init.F
+@@ -14,7 +14,8 @@
+ ! **************************************************************************************************
+ MODULE extended_system_init
+ 
+-   USE cell_types,                      ONLY: cell_type
++   USE cell_types,                      ONLY: cell_sym_cubic, cell_sym_hexagonal_gamma_120, cell_sym_hexagonal_gamma_60, &
++        cell_sym_none, cell_sym_tetragonal_ab, cell_sym_tetragonal_ac, cell_sym_tetragonal_bc, cell_sym_triclinic, cell_type
+    USE distribution_1d_types,           ONLY: distribution_1d_type
+    USE extended_system_mapping,         ONLY: nhc_to_barostat_mapping,&
+                                               nhc_to_particle_mapping,&
+@@ -56,11 +57,43 @@ MODULE extended_system_init
+ 
+    CHARACTER(LEN=*), PARAMETER, PRIVATE :: moduleN = 'extended_system_init'
+ 
+-   PUBLIC :: initialize_nhc_part, initialize_nhc_baro, initialize_npt, &
++   PUBLIC :: remove_symmetry_breaking_cell_velocities, initialize_nhc_part, initialize_nhc_baro, initialize_npt, &
+              initialize_nhc_shell, initialize_nhc_slow, initialize_nhc_fast
+ 
+ CONTAINS
+ 
++! **************************************************************************************************
++!> \brief Removes the velocities of the cell that would break the cell symmetry requested in the input.
++!> \param symmetry_id ...
++!> \param npt ...
++! **************************************************************************************************
++   SUBROUTINE remove_symmetry_breaking_cell_velocities(symmetry_id, npt)
++      INTEGER, INTENT(IN)                                :: symmetry_id
++      TYPE(npt_info_type), DIMENSION(:, :), &
++         INTENT(INOUT)                                   :: npt
++
++      INTEGER                                            :: i
++      REAL(KIND=dp), DIMENSION(3)                        :: d
++
++      IF (symmetry_id == cell_sym_none .OR. symmetry_id == cell_sym_triclinic) RETURN
++      d = [npt(1, 1)%v, npt(2, 2)%v, npt(3, 3)%v]
++      SELECT CASE (symmetry_id)
++      CASE (cell_sym_cubic)
++         d = SUM(d)/3.0_dp
++      CASE (cell_sym_tetragonal_ab, cell_sym_hexagonal_gamma_60, cell_sym_hexagonal_gamma_120)
++         d(1:2) = 0.5_dp*(d(1) + d(2))
++      CASE (cell_sym_tetragonal_ac)
++         d(1:3:2) = 0.5_dp*(d(1) + d(3))
++      CASE (cell_sym_tetragonal_bc)
++         d(2:3) = 0.5_dp*(d(2) + d(3))
++      END SELECT
++      npt(:, :)%v = 0.0_dp
++      DO i = 1, 3
++         npt(i, i)%v = d(i)
++      END DO
++
++   END SUBROUTINE remove_symmetry_breaking_cell_velocities
++
+ ! **************************************************************************************************
+ !> \brief ...
+ !> \param simpar ...
+@@ -155,6 +188,7 @@ CONTAINS
+                                          simpar%nfree, simpar%ensemble, simpar%cmass, &
+                                          globenv)
+          END IF
++         IF (SIZE(npt_info) == 9) CALL remove_symmetry_breaking_cell_velocities(cell%symmetry_id, npt_info)
+ 
+       END IF
+ 

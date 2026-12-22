@@ -1,0 +1,177 @@
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ FORCEFIELD| Total charge of the classical system:                  0.0000000000
+
+ FORCEFIELD| WARNING: A non Critical ForceField parameter is missing! CP2K GOES!
+ FORCEFIELD| Non critical parameters are:Urey-Bradley,Torsions,Impropers, Opbends and 1-4
+ FORCEFIELD| All missing parameters will not contribute to the potential energy!
+ FORCEFIELD| Activate the print key FF_INFO to have a list of missing parameters
+
+
+ SPLINE_INFO| Generating 3 splines for NONBONDED14 interactions 
+              Due to 2 different atomic kinds
+  ...1  ...2  ...3
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <13> and <139> are found at distance [au]      ***
+ *** 0.37279908E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.270453192545874
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <139> and <13> are found at distance [au]      ***
+ *** 0.37122152E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.300848498493870
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <139> and <13> are found at distance [au]      ***
+ *** 0.37173110E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.312842820556599
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <169> and <166> are found at distance [au]     ***
+ *** 0.36876243E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.344382708854859
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <169> and <166> are found at distance [au]     ***
+ *** 0.36411557E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.373184765509011
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <169> and <166> are found at distance [au]     ***
+ *** 0.36252297E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.381670718181633
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <169> and <166> are found at distance [au]     ***
+ *** 0.36409249E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.364502272095384
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <169> and <166> are found at distance [au]     ***
+ *** 0.36851555E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.332100396566849
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <139> and <28> are found at distance [au]      ***
+ *** 0.37020959E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.402767707389738
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <139> and <28> are found at distance [au]      ***
+ *** 0.36697854E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.438868291827620
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <139> and <28> are found at distance [au]      ***
+ *** 0.36656115E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.467604634778774
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <139> and <28> are found at distance [au]      ***
+ *** 0.36897246E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.484921723988228
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <13> and <190> are found at distance [au]      ***
+ *** 0.36968519E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.641946637688158
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <13> and <190> are found at distance [au]      ***
+ *** 0.35828937E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ ENERGY| Total FORCE_EVAL ( FIST ) energy [hartree]            0.772978009547412
+--
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <13> and <190> are found at distance [au]      ***
+ *** 0.35067268E+01 that is less than [au]  0.37348640E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+ *******************************************************************************
+--
+ * [ABORT]                                                                     *
+ *  \___/           Geometry check failed due to close atomic contacts         *
+ *    |                                                                        *
+ *  O/|                                                                        *
+ * /| |                                                                        *
+ * / \                                               fist_neighbor_lists.F:616 *
+ *******************************************************************************
+
+

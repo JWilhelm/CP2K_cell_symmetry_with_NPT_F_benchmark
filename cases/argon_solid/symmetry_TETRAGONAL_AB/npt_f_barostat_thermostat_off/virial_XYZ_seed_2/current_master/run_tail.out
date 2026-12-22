@@ -1,0 +1,60 @@
+ THERMOSTAT| End of thermostat information for BAROSTAT
+
+ MD_VEL| Velocities initialization
+ MD_VEL| Initial temperature [K]                                       40.000000
+ MD_VEL| COM velocity             0.0000000000    -0.0000000000    -0.0000000000
+
+
+ MD_INI| MD initialization
+ MD_INI| Potential energy [hartree]                          -0.723869132749E+00
+ MD_INI| Kinetic energy [hartree]                             0.484522747523E-01
+ MD_INI| Temperature [K]                                               40.000000
+ MD_INI| Barostat temperature [K]                                      40.000000
+ MD_INI| Pressure [bar]                                      -2.339291023864E+02
+ MD_INI| Cell volume [bohr^3]                                 6.429899569451E+04
+ MD_INI| Cell volume [ang^3]                                  9.528128000000E+03
+ MD_INI| Cell lengths [bohr]      4.00621940E+01  4.00621940E+01  4.00621940E+01
+ MD_INI| Cell lengths [ang]       2.12000000E+01  2.12000000E+01  2.12000000E+01
+ MD_INI| Cell angles [deg]        9.00000000E+01  9.00000000E+01  9.00000000E+01
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ *** WARNING in fist_neighbor_lists.F:612 :: During subcell and neighbor ***
+ *** list generation for fist_neighbor_list_control:list_control, the    ***
+ *** particles with index <177> and <159> are found at distance [au]     ***
+ *** 0.32685815E+01 that is less than [au]  0.32732520E+01. Check the    ***
+ *** geometry and force method, and if there is atomic motion, the step  ***
+ *** size and velocity!                                                  ***
+
+
+
+
+
+

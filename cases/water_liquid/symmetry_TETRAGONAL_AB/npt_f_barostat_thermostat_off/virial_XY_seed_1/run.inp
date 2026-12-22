@@ -1,0 +1,150 @@
+&GLOBAL
+  PRINT_LEVEL LOW
+  PROJECT run
+  RUN_TYPE MD
+  SEED 1
+&END GLOBAL
+
+&MOTION
+  &MD
+    ENSEMBLE NPT_F
+    STEPS 60000
+    TEMPERATURE [K] 300.0
+    TIMESTEP [fs] 0.5
+    &BAROSTAT
+      PRESSURE [bar] 1.0
+      TIMECON [fs] 500.0
+      VIRIAL XY
+      &PRINT
+        &ENERGY
+          &EACH
+            MD 50
+          &END EACH
+        &END ENERGY
+      &END PRINT
+      &THERMOSTAT
+        TYPE CSVR
+        &CSVR
+          TIMECON [fs] 1000000000000.0
+        &END CSVR
+      &END THERMOSTAT
+    &END BAROSTAT
+    &PRINT
+      &ENERGY
+        &EACH
+          MD 50
+        &END EACH
+      &END ENERGY
+      &PROGRAM_RUN_INFO
+        &EACH
+          MD 6000
+        &END EACH
+      &END PROGRAM_RUN_INFO
+    &END PRINT
+    &THERMOSTAT
+      REGION GLOBAL
+      TYPE CSVR
+      &CSVR
+        TIMECON [fs] 100.0
+      &END CSVR
+    &END THERMOSTAT
+  &END MD
+  &PRINT
+    &CELL
+      &EACH
+        MD 50
+      &END EACH
+    &END CELL
+    &RESTART OFF
+    &END RESTART
+    &RESTART_HISTORY ON
+      &EACH
+        MD 300
+      &END EACH
+    &END RESTART_HISTORY
+    &TRAJECTORY OFF
+    &END TRAJECTORY
+    &VELOCITIES OFF
+    &END VELOCITIES
+  &END PRINT
+&END MOTION
+
+&FORCE_EVAL
+  METHOD FIST
+  STRESS_TENSOR ANALYTICAL
+  &MM
+    &FORCEFIELD
+      &BEND
+        ATOMS HW OW HW
+        K [kcalmol*rad^-2] 55.0
+        KIND CHARMM
+        THETA0 [deg] 104.52
+      &END BEND
+      &BOND
+        ATOMS OW HW
+        K [kcalmol*angstrom^-2] 450.0
+        KIND CHARMM
+        R0 [angstrom] 0.9572
+      &END BOND
+      &CHARGE
+        ATOM OW
+        CHARGE -0.834
+      &END CHARGE
+      &CHARGE
+        ATOM HW
+        CHARGE 0.417
+      &END CHARGE
+      &NONBONDED
+        &LENNARD-JONES
+          ATOMS HW HW
+          EPSILON [kcalmol] 0.0
+          RCUT [angstrom] 9.0
+          SIGMA [angstrom] 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS OW HW
+          EPSILON [kcalmol] 0.0
+          RCUT [angstrom] 9.0
+          SIGMA [angstrom] 1.0
+        &END LENNARD-JONES
+        &LENNARD-JONES
+          ATOMS OW OW
+          EPSILON [kcalmol] 0.1521
+          RCUT [angstrom] 9.0
+          SIGMA [angstrom] 3.15061
+        &END LENNARD-JONES
+      &END NONBONDED
+    &END FORCEFIELD
+    &POISSON
+      &EWALD
+        ALPHA [angstrom^-1] 0.35
+        EWALD_TYPE SPME
+        GMAX 20
+        O_SPLINE 6
+      &END EWALD
+    &END POISSON
+  &END MM
+  &SUBSYS
+    &CELL
+      ABC [angstrom] 3.16 3.16 3.16
+      SYMMETRY TETRAGONAL_AB
+      MULTIPLE_UNIT_CELL 4 4 4
+    &END CELL
+    &COORD
+      UNIT angstrom
+      OW        1.5800000000        1.5800000000        1.5800000000  H2O
+      HW        1.5800000000        1.5800000000        2.5372000000  H2O
+      HW        2.5066272065        1.5800000000        1.3400127916  H2O
+    &END COORD
+    &KIND OW
+      ELEMENT O
+    &END KIND
+    &KIND HW
+      ELEMENT H
+    &END KIND
+    &TOPOLOGY
+      CONNECTIVITY GENERATE
+      MULTIPLE_UNIT_CELL 4 4 4
+    &END TOPOLOGY
+  &END SUBSYS
+&END FORCE_EVAL
